@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0" xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <!--chaque base de donne est une unite de persistence -->
+<!--    <persistence-unit name="PERSISTENCE" transaction-type="RESOURCE_LOCAL">-->
+<!--        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>-->
+<!--    <properties>-->
+<!--    &lt;!&ndash; Configuration de la base de données PostgreSQL &ndash;&gt;-->
+<!--    <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>-->
+<!--    <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/gestion_assurance"/>-->
+<!--    <property name="jakarta.persistence.jdbc.user" value="postgres"/>-->
+<!--    <property name="jakarta.persistence.jdbc.password" value="root"/>-->
+
+<!--    &lt;!&ndash; Configuration Hibernate &ndash;&gt;-->
+<!--    <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>-->
+<!--    <property name="hibernate.hbm2ddl.auto" value="update"/> &lt;!&ndash; update, create, validate, etc. &ndash;&gt;-->
+<!--    <property name="hibernate.show_sql" value="true"/>-->
+<!--    <property name="hibernate.format_sql" value="true"/>-->
+
+<!--    &lt;!&ndash; Pool de connexions (optionnel) &ndash;&gt;-->
+<!--    &lt;!&ndash;            <property name="hibernate.c3p0.min_size" value="5"/>&ndash;&gt;-->
+<!--    &lt;!&ndash;            <property name="hibernate.c3p0.max_size" value="20"/>&ndash;&gt;-->
+<!--    &lt;!&ndash;            <property name="hibernate.c3p0.timeout" value="300"/>&ndash;&gt;-->
+<!--    &lt;!&ndash;            <property name="hibernate.c3p0.max_statements" value="50"/>&ndash;&gt;-->
+<!--    &lt;!&ndash;            <property name="hibernate.c3p0.idle_test_period" value="3000"/>&ndash;&gt;-->
+
+<!--</properties>-->
+<!--        </persistence-unit>-->
+<!--        </persistence>-->
+
+    <!--  Utiliser JTA pour WildFly -->
+    <persistence-unit name="PERSISTENCE" transaction-type="JTA">
+        <jta-data-source>java:jboss/datasources/PostgreSQLDS</jta-data-source>
+
+        <class>sn.gl.gestion_perso_isi_26.entity.Assurance</class>
+        <class>sn.gl.gestion_perso_isi_26.entity.TypeAssurance</class>
+
+        <properties>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
